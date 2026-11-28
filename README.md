@@ -2,7 +2,8 @@
 
 > Desafio Frontend — [Jungle Gaming](https://github.com/junglegaming/frontend-challenge)  
 > Layout de referência: [Figma — Frontend Challenge](https://www.figma.com/design/Ff0SksUi7UFtPWUO8kyNtw/Frontend-Challenge)  
-> Decisões de arquitetura: [ARCHITECTURE.md](./ARCHITECTURE.md)
+> Decisões de arquitetura: [ARCHITECTURE.md](./ARCHITECTURE.md)  
+> Demo: [kurio-coral.vercel.app](https://kurio-coral.vercel.app) · Código: [github.com/KairoHenrique/kurio](https://github.com/KairoHenrique/kurio)
 
 Marketplace de NFTs em **React + TypeScript**: descoberta, compra e conta do colecionador, em desktop e mobile. Toda a API (**REST** e **Socket.IO**) é **simulada com MSW** — inclusive no build publicado. Não há blockchain real, extensão de carteira nem gateway de pagamento.
 
@@ -253,7 +254,10 @@ Os testes usam o **mesmo MSW do app** (sem mock paralelo). Fixture `app` limpa s
 
 ## Deploy
 
-SPA estática. `vercel.json` faz rewrite de rotas para `index.html` (deep links).
+SPA estática no Vercel: **[https://kurio-coral.vercel.app](https://kurio-coral.vercel.app)**  
+(`vercel.json` faz rewrite de rotas para `index.html` — deep links).
+
+O sufixo `coral` é gerado pelo Vercel no domínio `*.vercel.app` do projeto (nome livre no account). O app em si continua se chamando **KURIO**.
 
 - Com `VITE_ENABLE_MSW=true` (padrão), a demo pública roda **sem backend**.
 - Dados ficam no `localStorage` de cada visitante; realtime reflete a própria sessão.
@@ -276,4 +280,6 @@ npm run preview   # smoke local do artefato de deploy
 
 Desenvolvido por **Kairo Henrique Ferreira Martins** como entrega do desafio frontend Jungle Gaming.
 
+- Demo: [kurio-coral.vercel.app](https://kurio-coral.vercel.app)
+- Repositório: [github.com/KairoHenrique/kurio](https://github.com/KairoHenrique/kurio)
 - GitHub: [github.com/KairoHenrique](https://github.com/KairoHenrique)

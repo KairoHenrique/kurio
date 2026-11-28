@@ -27,7 +27,8 @@ const SEEDS: Seed[] = [
     likes: 312,
     image: 1,
     creator: 'Kurio Labs',
-    description: 'A jade-furred ape with an unblinking gaze, minted during the genesis drop of the Kurio Apes.',
+    description:
+      'Pelagem verde-jade, olhar seco. Saiu no drop de abertura da Kurio Apes — um dos primeiros 100 da série.',
   },
   {
     id: 'nft_009',
@@ -42,7 +43,7 @@ const SEEDS: Seed[] = [
     likes: 128,
     image: 2,
     creator: 'Nomad Studio',
-    description: 'Wanderer of the moss deserts. Carries a satchel of forgotten seeds.',
+    description: 'Nômade do deserto de musgo. Bolsa cheia de sementes que ninguém planta mais.',
   },
   {
     id: 'nft_552',
@@ -57,7 +58,7 @@ const SEEDS: Seed[] = [
     likes: 204,
     image: 5,
     creator: 'Vessel Collective',
-    description: 'A glowing hull humming with cyan light, drifting between neon skylines.',
+    description: 'Casco ciano, luz baixa. Parece parado no céu da cidade, mas o trail não mente.',
   },
   {
     id: 'nft_118',
@@ -72,7 +73,7 @@ const SEEDS: Seed[] = [
     likes: 76,
     image: 4,
     creator: 'Flora Nova',
-    description: 'A nebula flower that blooms once every thousand light years.',
+    description: 'Flor de nébula. Abre raro — o tipo de peça que some rápido no feed.',
   },
   {
     id: 'nft_314',
@@ -87,7 +88,7 @@ const SEEDS: Seed[] = [
     likes: 97,
     image: 3,
     creator: 'Nomad Studio',
-    description: 'Twilight traveller wrapped in amethyst cloth.',
+    description: 'Tecido lilás, cara de fim de tarde. Um dos Nomads mais pedidos da temporada.',
   },
   {
     id: 'nft_088',
@@ -102,7 +103,8 @@ const SEEDS: Seed[] = [
     likes: 541,
     image: 8,
     creator: 'Kurio Labs',
-    description: 'Aristocrat of the canopy. Only a handful of Barons were ever minted.',
+    description:
+      'Traje claro, pose de quem manda no galho. Dos Barons, só uma fatia curta entrou no supply — daí o preço.',
   },
   {
     id: 'nft_207',
@@ -117,7 +119,7 @@ const SEEDS: Seed[] = [
     likes: 233,
     image: 6,
     creator: 'Kurio Labs',
-    description: 'Gilded headphones, gilded rhythm. Drops the bass on every block.',
+    description: 'Fone dourado, postura de quem já tocou o set. Peça épica da Kurio Apes.',
   },
   {
     id: 'nft_021',
@@ -132,7 +134,7 @@ const SEEDS: Seed[] = [
     likes: 88,
     image: 7,
     creator: 'Vessel Collective',
-    description: 'A rose-red vessel that bends light around its wake.',
+    description: 'Vermelho fechado, rastro curto. Vessel de edição menor na Solana.',
   },
   {
     id: 'nft_377',
@@ -147,7 +149,7 @@ const SEEDS: Seed[] = [
     likes: 41,
     image: 5,
     creator: 'Flora Nova',
-    description: 'A tiny sapphire seedling, rooted in starlight.',
+    description: 'Muda azul-clara. Entrada barata pra quem quer começar na Cosmic Garden.',
   },
   {
     id: 'nft_150',
@@ -162,7 +164,8 @@ const SEEDS: Seed[] = [
     likes: 402,
     image: 1,
     creator: 'Kurio Labs',
-    description: 'Carved from volcanic glass. Currently reserved by another collector.',
+    description:
+      'Preto vulcânico, brilho de obsidiana. Listado, mas reservado agora — outro colecionador já pediu a cota.',
   },
   {
     id: 'nft_466',
@@ -177,7 +180,7 @@ const SEEDS: Seed[] = [
     likes: 55,
     image: 6,
     creator: 'Nomad Studio',
-    description: 'Sun-bleached drifter who follows the heat of the horizon.',
+    description: 'Tom queimado de sol. Nomad comum, mas com visual que aparece bem no grid.',
   },
   {
     id: 'nft_731',
@@ -192,7 +195,7 @@ const SEEDS: Seed[] = [
     likes: 119,
     image: 8,
     creator: 'Vessel Collective',
-    description: 'Pale silver hull that only wakes under a full moon.',
+    description: 'Casco prata fosco. Saiu mais tarde na coleção Neon — preço ainda acessível.',
   },
   {
     id: 'nft_005',
@@ -207,7 +210,7 @@ const SEEDS: Seed[] = [
     likes: 187,
     image: 2,
     creator: 'Kurio Labs',
-    description: 'Cool-headed ape from the early mint, with a refreshing attitude.',
+    description: 'Verde-água, um dos primeiros mints. Épico sem o markup dos lendários.',
   },
   {
     id: 'nft_899',
@@ -222,7 +225,7 @@ const SEEDS: Seed[] = [
     likes: 23,
     image: 7,
     creator: 'Flora Nova',
-    description: 'A flower of living embers. Warm to the touch, cold to the market.',
+    description: 'Flor em tom de brasa. Comum da Cosmic Garden — boa pra completar set.',
   },
 ]
 

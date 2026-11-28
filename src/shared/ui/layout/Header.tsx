@@ -91,6 +91,16 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
+            {session && (
+              <Link
+                to="/favoritos"
+                className={navLinkClass}
+                activeProps={{ className: cn(navLinkClass, 'active text-accent') }}
+                activeOptions={{ exact: false, includeSearch: false }}
+              >
+                Favoritos
+              </Link>
+            )}
           </nav>
 
           <div className="flex items-center gap-3 sm:gap-4">
@@ -219,6 +229,18 @@ export function Header() {
               </Link>
             )
           })}
+          {session && (
+            <Link
+              to="/favoritos"
+              className={cn(
+                'nav-drawer-link rounded-[10px] border border-[#2e231a] bg-[#1d1610] px-4 py-3.5 text-lg font-black uppercase tracking-wider text-foreground',
+                pathname.startsWith('/favoritos') && 'is-active border-accent bg-[#261d15] text-accent',
+              )}
+              onClick={() => setMenuOpen(false)}
+            >
+              Favoritos
+            </Link>
+          )}
           <div className="mt-4 grid gap-2 border-t border-border pt-4">
             {session ? (
               <>

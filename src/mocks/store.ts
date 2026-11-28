@@ -8,7 +8,7 @@ import { createUserFixtures, createWalletFixtures, type UserRecord } from './fix
 
 export const STORE_STORAGE_KEY = 'kurio_msw_store'
 // bump when fixtures/shape change so stale persisted state is dropped
-const STORE_VERSION = 3
+const STORE_VERSION = 4
 
 /* ----------------------------- record types ------------------------------ */
 
