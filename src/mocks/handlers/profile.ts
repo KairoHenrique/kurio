@@ -1,6 +1,6 @@
 import { http, HttpResponse } from 'msw'
 import { API_ROUTES } from '@/domain/api-paths'
-import { UpdateProfileInputSchema, type Profile } from '@/domain/schemas'
+import { ChangePasswordInputSchema, UpdateProfileInputSchema, type Profile } from '@/domain/schemas'
 import { nowIso, persist, store, toPublicProfile } from '../store'
 import { api, errorResponse, parseBody, route } from './utils'
 
@@ -39,6 +39,34 @@ export const profileHandlers = [
       persist()
 
       return HttpResponse.json<Profile>(toPublicProfile(target))
+    }),
+  ),
+
+  // 204 ok, 401 wrong current password, 422 validation
+  http.post(
+    api(API_ROUTES.profile.password),
+    route({ auth: 'required' }, async ({ request, user }) => {
+      const parsed = await parseBody(request, ChangePasswordInputSchema)
+      if ('response' in parsed) return parsed.response
+
+      const target = store.users.find((u) => u.id === user!.id)!
+      if (parsed.data.currentPassword !== target.password) {
+        return errorResponse(401, 'INVALID_CREDENTIALS', 'Current password is incorrect', {
+          fieldErrors: { currentPassword: ['Senha atual incorreta'] },
+        })
+      }
+
+      if (parsed.data.newPassword === target.password) {
+        return errorResponse(422, 'VALIDATION_ERROR', 'New password must be different', {
+          fieldErrors: { newPassword: ['Escolha uma senha diferente da atual'] },
+        })
+      }
+
+      target.password = parsed.data.newPassword
+      target.updatedAt = nowIso()
+      persist()
+
+      return new HttpResponse(null, { status: 204 })
     }),
   ),
 ]

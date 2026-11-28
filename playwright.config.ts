@@ -35,6 +35,15 @@ export default defineConfig({
       },
     },
     {
+      name: 'tablet',
+      use: {
+        ...devices['Desktop Chrome'],
+        browserName: 'chromium',
+        viewport: { width: 768, height: 1024 },
+        deviceScaleFactor: 2,
+      },
+    },
+    {
       name: 'mobile',
       use: {
         ...devices['Desktop Chrome'],

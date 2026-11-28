@@ -28,6 +28,7 @@ export const API_ROUTES = {
   },
   profile: {
     root: '/profile',
+    password: '/profile/password',
   },
   wallets: {
     list: '/wallets',
@@ -64,6 +65,7 @@ export const API_PATHS = {
   },
   profile: {
     root: () => '/profile',
+    password: () => '/profile/password',
   },
   wallets: {
     list: () => '/wallets',

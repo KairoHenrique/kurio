@@ -83,11 +83,17 @@ export const UpdateProfileInputSchema = z
       .optional(),
     bio: z.string().max(280, 'Max 280 characters').optional(),
     location: z.string().max(60).nullable().optional(),
-    avatarUrl: z.string().nullable().optional(),
+    avatarUrl: z.string().max(400_000, 'Avatar too large').nullable().optional(),
     version: z.number().int().nonnegative(),
   })
   .refine((v) => Object.keys(v).some((k) => k !== 'version'), { message: 'Nothing to update' })
 export type UpdateProfileInput = z.infer<typeof UpdateProfileInputSchema>
+
+export const ChangePasswordInputSchema = z.object({
+  currentPassword: z.string().min(1, 'Required'),
+  newPassword: z.string().min(6, 'Min 6 characters').max(72, 'Max 72 characters'),
+})
+export type ChangePasswordInput = z.infer<typeof ChangePasswordInputSchema>
 
 export const LoginInputSchema = z.object({
   email: z.email('Invalid email'),

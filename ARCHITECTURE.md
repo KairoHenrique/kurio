@@ -43,7 +43,7 @@ Base: `VITE_API_URL` (padrão `/api`). Cabeçalhos: `Authorization: Bearer <toke
 | Favoritos | `GET /favorites`, `POST /favorites`, `DELETE /favorites/:nftId` | Exigem sessão. 409 se já favoritado |
 | Carrinho | `GET /cart`, `POST /cart/items`, `DELETE /cart/items/:itemId`, `POST`/`DELETE /cart/coupon` | Aceita visitante (`X-Cart-Id`). Toda mutação devolve o carrinho inteiro com totais. 409 `ALREADY_IN_CART`/`NFT_UNAVAILABLE`, 422 `COUPON_INVALID`/`COUPON_EXPIRED` |
 | Checkout | `POST /orders/quote`, `POST /orders`, `GET /orders`, `GET /orders/:id` | Cotação válida por 2 min. `POST /orders` com `Idempotency-Key`: 201 criado, 200 replay, 409 `QUOTE_EXPIRED`/`PRICE_CHANGED`/`NFT_UNAVAILABLE`, 422 `INSUFFICIENT_FUNDS`/`PAYMENT_FAILED` |
-| Perfil | `GET /profile`, `PATCH /profile` | `PATCH` exige `version` (controle otimista): 409 `VERSION_CONFLICT`/`HANDLE_TAKEN` |
+| Perfil | `GET /profile`, `PATCH /profile`, `POST /profile/password` | `PATCH` exige `version` (409 `VERSION_CONFLICT`/`HANDLE_TAKEN`); avatar via `avatarUrl` (data URL). Senha: 401 `INVALID_CREDENTIALS` se a atual estiver errada (não derruba a sessão) |
 | Carteiras | `GET /wallets`, `POST /wallets`, `DELETE /wallets/:id`, `POST /wallets/:id/default` | 409 `WALLET_DUPLICATE` |
 
 Mudar a quantidade de um item não tem `PATCH`: o front remove e adiciona de novo com a nova quantidade (as duas chamadas respondem com o carrinho completo).
@@ -118,8 +118,6 @@ REST e socket descrevem o mesmo recurso e podem chegar em qualquer ordem. A regr
 - **Galeria do detalhe:** a API expõe uma única imagem por NFT; as miniaturas são recortes (zoom) da mesma arte.
 - **Avaliações:** a API não tem reviews. A nota é derivada de `likes` e a aba "Avaliações" mostra estado vazio.
 - **"Em alta":** não existe sort por likes na API; o front busca página larga (48) e ordena localmente.
-- **Avatar e alteração de senha** no perfil ainda não estão na UI (o schema de perfil já tem `avatarUrl`; senha só no cadastro/login).
-- **Regressão visual Playwright** (baselines versionadas de início/detalhe/carrinho/pagamento) ainda não está na suíte — os E2E cobrem comportamento, não pixel-diff.
 - **Compartilhar** ("Copiar link"/"Redes sociais") mostra toast "em breve".
 - **Hero** destaca NFT de maior preço (não conteúdo editorial separado).
 - **Filtros no mobile** atrás de botão "Filtros"; barra inferior para navegação principal.

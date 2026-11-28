@@ -238,7 +238,7 @@ Reset manual: `localStorage.clear()` + reload.
 ## Testes E2E (Playwright)
 
 Os testes usam o **mesmo MSW do app** (sem mock paralelo). Fixture `app` limpa storage entre casos.  
-Projetos: **desktop 1440×900** e **mobile 390×844** (Chromium). Relatório: `npx playwright show-report`. Traces em falha (`on-first-retry`).
+Projetos Chromium: **desktop 1440×900**, **tablet 768×1024**, **mobile 390×844**. Relatório: `npx playwright show-report`. Traces em falha (`on-first-retry`).
 
 Mapeamento dos **12 fluxos do enunciado**:
 
@@ -251,13 +251,13 @@ Mapeamento dos **12 fluxos do enunciado**:
 | 5 | Carrinho, qty, cupom, persistência, merge | `cart.spec.ts` |
 | 6 | Compra completa até recibo | `checkout.spec.ts` |
 | 7 | Falha de pagamento / revalidação de preço | `checkout.spec.ts` |
-| 8 | Perfil e carteiras (+ validação) | `account.spec.ts` |
+| 8 | Perfil (avatar, senha), carteiras | `account.spec.ts` |
 | 9 | Preço/disponibilidade via Socket no fluxo | `realtime-scenarios.spec.ts` + `checkout.spec.ts` |
 | 10 | Eventos duplicados/antigos | `realtime-scenarios.spec.ts` |
 | 11 | Teclado, foco de modal, formulários | `auth.spec.ts` |
 | 12 | Skeletons lentos + erro/retry | `realtime-scenarios.spec.ts` (`slow`, `serverError`) |
 
-> **Pendência:** regressão visual com baselines versionadas (início, detalhe, carrinho, pagamento) ainda não está na suíte — ver [ARCHITECTURE.md §7](./ARCHITECTURE.md).
+**Regressão visual** (`visual.spec.ts`): baselines em `e2e/visual.spec.ts-snapshots/` (início, detalhe, carrinho, pagamento × 3 viewports). Regenerar: `npx playwright test e2e/visual.spec.ts --update-snapshots`.
 
 ---
 
@@ -295,12 +295,9 @@ O que o README da entrega pede — e onde está:
 | Limitações / desvios Figma | [ARCHITECTURE.md](./ARCHITECTURE.md) §§7–8 |
 | Deploy + URL pública | § Deploy (acima) |
 | Stack obrigatória efetiva | § Stack (Router, Query, Axios, Socket, Tailwind/shadcn, MSW, Playwright, Lighthouse) |
-
-**Lacunas conhecidas vs enunciado (não esconder):**
-
-1. UI de **avatar** e **troca de senha** no perfil ainda não entregues.
-2. **Regressão visual** Playwright com baselines versionadas ainda não entregue.
-3. Viewports E2E cobrem 390 e 1440; **768** é exercitado manualmente / layout responsivo, sem projeto Playwright dedicado.
+| Avatar + senha no perfil | UI + `POST /profile/password` + E2E |
+| Regressão visual | `visual.spec.ts` + snapshots versionados |
+| Viewport 768 | projeto Playwright `tablet` |
 
 ---
 

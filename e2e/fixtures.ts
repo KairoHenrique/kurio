@@ -62,7 +62,9 @@ export async function login(page: Page, credentials: { email: string; password: 
   await page.getByLabel('E-mail', { exact: true }).fill(credentials.email)
   await page.getByLabel('Senha').fill(credentials.password)
   await submitLogin(page)
-  await expect(page.getByRole('button', { name: 'Sair' })).toBeVisible()
+  // token is the reliable signal across desktop / tablet / mobile chrome
+  await expect.poll(async () => page.evaluate(() => localStorage.getItem('kurio_token'))).toBeTruthy()
+  await expect(headerSignIn(page)).toHaveCount(0)
 }
 
 // header cart: "Carrinho, N item(ns)" — avoid the mobile bottom-nav link

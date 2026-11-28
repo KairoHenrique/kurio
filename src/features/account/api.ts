@@ -4,6 +4,7 @@ import {
   ProfileSchema,
   WalletListResponseSchema,
   WalletSchema,
+  type ChangePasswordInput,
   type CreateWalletInput,
   type Profile,
   type UpdateProfileInput,
@@ -46,6 +47,14 @@ export function useUpdateProfile() {
     onError: () => {
       // VERSION_CONFLICT → cached version is stale
       void queryClient.invalidateQueries({ queryKey: accountKeys.profile })
+    },
+  })
+}
+
+export function useChangePassword() {
+  return useMutation({
+    mutationFn: async (input: ChangePasswordInput): Promise<void> => {
+      await http.post(API_PATHS.profile.password(), input)
     },
   })
 }

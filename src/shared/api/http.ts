@@ -67,7 +67,12 @@ http.interceptors.response.use(
     if (axios.isCancel(error)) return Promise.reject(error)
 
     const apiError = toApiError(error)
-    if (apiError.status === 401 && tokenStorage.get()) {
+    // wrong password on /profile/password is 401 INVALID_CREDENTIALS — keep the session
+    if (
+      apiError.status === 401 &&
+      tokenStorage.get() &&
+      (apiError.code === 'SESSION_EXPIRED' || apiError.code === 'UNAUTHORIZED')
+    ) {
       tokenStorage.clear()
       window.dispatchEvent(new CustomEvent(UNAUTHORIZED_EVENT, { detail: { code: apiError.code } }))
     }

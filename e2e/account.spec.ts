@@ -49,6 +49,30 @@ test.describe('Perfil', () => {
     await expect(page).toHaveURL(/\/account\/wallets/)
     await expect(page.getByRole('heading', { name: 'Carteiras' })).toBeVisible()
   })
+
+  test('altera a senha com validação e senha atual errada', async ({ app: page }) => {
+    const form = page.getByRole('form', { name: 'Alterar senha' })
+    await form.getByLabel('Senha atual').fill('errada')
+    await form.getByLabel('Nova senha', { exact: true }).fill('nova123')
+    await form.getByLabel('Confirmar nova senha').fill('nova123')
+    await form.getByRole('button', { name: 'Alterar senha' }).click()
+    await expect(page.getByText(/senha atual|incorreta|credenciais/i).first()).toBeVisible()
+
+    await form.getByLabel('Senha atual').fill('kurio123')
+    await form.getByLabel('Nova senha', { exact: true }).fill('kurio999')
+    await form.getByLabel('Confirmar nova senha').fill('kurio999')
+    await form.getByRole('button', { name: 'Alterar senha' }).click()
+    await expect(page.getByText('Senha alterada.')).toBeVisible()
+
+    // only drop the session — clearing all storage would reset the mock store (and the new password)
+    await page.evaluate(() => localStorage.removeItem('kurio_token'))
+    await login(page, { email: 'kairo@kurio.test', password: 'kurio999' })
+  })
+
+  test('mostra controles de avatar', async ({ app: page }) => {
+    await expect(page.getByLabel('Avatar')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Trocar foto' })).toBeVisible()
+  })
 })
 
 test.describe('Carteiras', () => {
