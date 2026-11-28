@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { Heart, Home, LayoutGrid, ShoppingCart, User } from 'lucide-react'
+import { Heart, Home, ShoppingBag, ShoppingCart, User } from 'lucide-react'
 import { useSession } from '@/features/auth/api'
 import { useAuthDialog } from '@/features/auth/use-auth-dialog'
 import { useCart } from '@/features/cart/api'
@@ -17,17 +17,7 @@ export function MobileBottomNav() {
 
   return (
     <nav aria-label="Navegação móvel" className="fixed inset-x-0 bottom-0 z-40 md:hidden">
-      <div className="mx-auto flex max-w-lg items-stretch border-t border-border bg-background/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
-        <Link
-          to="/"
-          className={itemClass}
-          activeProps={{ className: cn(itemClass, activeClass) }}
-          activeOptions={{ exact: true, includeSearch: false }}
-        >
-          <Home className="size-5" />
-          Início
-        </Link>
-
+      <div className="relative mx-auto flex max-w-lg items-end border-t border-border bg-background/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
         {session ? (
           <Link to="/favoritos" className={itemClass} activeProps={{ className: cn(itemClass, activeClass) }}>
             <Heart className="size-5" />
@@ -46,9 +36,19 @@ export function MobileBottomNav() {
           activeProps={{ className: cn(itemClass, activeClass) }}
           activeOptions={{ exact: false, includeSearch: false }}
         >
-          <LayoutGrid className="size-5" />
+          <ShoppingBag className="size-5" />
           Mercado
         </Link>
+
+        <div className="relative flex w-16 shrink-0 justify-center">
+          <Link
+            to="/"
+            aria-label="Início"
+            className="-mt-5 grid size-14 place-items-center rounded-full border-4 border-background bg-accent text-accent-foreground shadow-lg shadow-accent/30"
+          >
+            <Home className="size-6" />
+          </Link>
+        </div>
 
         <Link to="/cart" className={itemClass} activeProps={{ className: cn(itemClass, activeClass) }}>
           <span className="relative">
