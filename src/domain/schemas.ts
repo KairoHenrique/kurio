@@ -167,6 +167,10 @@ export const NftListParamsSchema = z.object({
   status: NftStatusSchema.optional(),
   minPrice: EthStringSchema.optional(),
   maxPrice: EthStringSchema.optional(),
+  /** filter to the authenticated user's favorites */
+  favoritesOnly: z
+    .preprocess((v) => (v === true || v === 'true' || v === '1' ? true : undefined), z.literal(true).optional())
+    .optional(),
   sort: NftSortSchema.default('recent'),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(48).default(12),

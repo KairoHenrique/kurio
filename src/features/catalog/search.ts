@@ -36,6 +36,13 @@ export const homeSearchSchema = z.object({
       return undefined
     }, z.literal(true).optional())
     .catch(undefined),
+  /** when true, only NFTs favorited by the signed-in user */
+  favoritesOnly: z
+    .preprocess((v) => {
+      if (v === true || v === 'true' || v === '1') return true
+      return undefined
+    }, z.literal(true).optional())
+    .catch(undefined),
 })
 
 export type HomeSearch = z.infer<typeof homeSearchSchema>
@@ -53,6 +60,7 @@ export function toListParams(search: HomeSearch): NftListParams {
     minPrice: search.minPrice,
     maxPrice: search.maxPrice,
     status: search.availableOnly ? ('available' as const) : undefined,
+    favoritesOnly: search.favoritesOnly,
   }
 
   if (tab === 'em-alta') {
@@ -67,5 +75,13 @@ export function toListParams(search: HomeSearch): NftListParams {
 }
 
 export function hasActiveFilters(search: HomeSearch): boolean {
-  return !!(search.q || search.collection || search.network || search.minPrice || search.maxPrice || search.availableOnly)
+  return !!(
+    search.q ||
+    search.collection ||
+    search.network ||
+    search.minPrice ||
+    search.maxPrice ||
+    search.availableOnly ||
+    search.favoritesOnly
+  )
 }

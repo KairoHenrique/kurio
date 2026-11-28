@@ -2,7 +2,7 @@ import { http, HttpResponse } from 'msw'
 import { API_ROUTES } from '@/domain/api-paths'
 import { compareEth, gteEth, lteEth } from '@/domain/money'
 import { NftListParamsSchema, type Collection, type Nft, type NftListResponse, type Network } from '@/domain/schemas'
-import { findNft, store } from '../store'
+import { findNft, getFavorites, store } from '../store'
 import { api, notFound, route, validationError } from './utils'
 
 function sortNfts(items: Nft[], sort: string): Nft[] {
@@ -32,7 +32,7 @@ function buildFacets(): NonNullable<NftListResponse['facets']> {
 export const nftHandlers = [
   http.get(
     api(API_ROUTES.nfts.list),
-    route({ auth: 'none' }, ({ request }) => {
+    route({ auth: 'optional' }, ({ request, userId }) => {
       const url = new URL(request.url)
       const raw = Object.fromEntries(
         [...url.searchParams.entries()].filter(([, value]) => value !== ''),
@@ -50,6 +50,13 @@ export const nftHandlers = [
       const { emptyCatalog } = store.conditions
 
       let items = emptyCatalog ? [] : store.nfts
+      if (params.favoritesOnly) {
+        if (!userId) items = []
+        else {
+          const ids = new Set(getFavorites(userId).map((f) => f.nftId))
+          items = items.filter((n) => ids.has(n.id))
+        }
+      }
       if (params.q) {
         const needle = params.q.toLowerCase()
         items = items.filter(

@@ -70,6 +70,7 @@ export function CatalogBrowse({ search, onSearchChange }: CatalogBrowseProps) {
       minPrice: undefined,
       maxPrice: undefined,
       availableOnly: undefined,
+      favoritesOnly: undefined,
     })
 
   const scrollToCatalog = () =>
@@ -171,6 +172,9 @@ export function CatalogBrowse({ search, onSearchChange }: CatalogBrowseProps) {
             )}
             {search.availableOnly && (
               <FilterChip label="Só disponíveis" onRemove={() => onSearchChange({ availableOnly: undefined })} />
+            )}
+            {search.favoritesOnly && (
+              <FilterChip label="Só favoritos" onRemove={() => onSearchChange({ favoritesOnly: undefined })} />
             )}
             {filtered && (
               <button type="button" onClick={clearFilters} className="text-accent underline-offset-4 hover:underline">

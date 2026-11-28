@@ -69,6 +69,8 @@ export function useToggleFavorite() {
     },
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: favoritesKeys.all })
+      // keep Mercado "Só favoritos" in sync when hearts toggle
+      void queryClient.invalidateQueries({ queryKey: ['nfts', 'list'] })
     },
   })
 }

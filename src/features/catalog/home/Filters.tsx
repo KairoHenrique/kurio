@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import type { NftListResponse } from '@/domain/schemas'
 import { formatEth } from '@/domain/money'
+import { useSession } from '@/features/auth/api'
+import { useAuthDialog } from '@/features/auth/use-auth-dialog'
 import { Checkbox } from '@/shared/ui/checkbox'
 import { Label } from '@/shared/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/shared/ui/radio-group'
@@ -58,11 +60,44 @@ function PriceRange({
 }
 
 export function Filters({ search, facets, priceCeiling, onChange }: FiltersProps) {
+  const { data: session } = useSession()
+  const { open } = useAuthDialog()
   const min = search.minPrice ? Number(search.minPrice) : 0
   const max = search.maxPrice ? Number(search.maxPrice) : (priceCeiling ?? 0)
 
   return (
     <div className="grid gap-6 rounded-lg border border-border bg-surface p-5">
+      <section aria-labelledby="f-favorites" className="grid gap-3">
+        <h2 id="f-favorites" className="text-xs font-bold uppercase tracking-widest text-accent">
+          Favoritos
+        </h2>
+        <div className="flex items-center gap-2.5">
+          <Checkbox
+            id="favorites-only"
+            checked={search.favoritesOnly === true}
+            onCheckedChange={(checked) => {
+              if (checked !== true) {
+                onChange({ favoritesOnly: undefined })
+                return
+              }
+              if (!session) {
+                open('login')
+                return
+              }
+              onChange({ favoritesOnly: true })
+            }}
+          />
+          <Label htmlFor="favorites-only" className="cursor-pointer text-xs normal-case tracking-normal text-foreground">
+            Só favoritos
+            <span className="mt-0.5 block text-[10px] text-muted-foreground">
+              {session ? 'Mostra os NFTs que você curtiu' : 'Entre na conta para usar este filtro'}
+            </span>
+          </Label>
+        </div>
+      </section>
+
+      <Separator />
+
       <section aria-labelledby="f-collections" className="grid gap-3">
         <h2 id="f-collections" className="text-xs font-bold uppercase tracking-widest text-accent">
           Coleções

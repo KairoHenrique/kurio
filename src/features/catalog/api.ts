@@ -10,11 +10,11 @@ import {
 import { http } from '@/shared/api/http'
 
 // strip empties so cache keys stay stable
-function cleanParams(params: NftListParams): Record<string, string | number> {
-  const out: Record<string, string | number> = {}
+function cleanParams(params: NftListParams): Record<string, string | number | boolean> {
+  const out: Record<string, string | number | boolean> = {}
   for (const [key, value] of Object.entries(params)) {
     if (value === undefined || value === null || value === '') continue
-    out[key] = value as string | number
+    out[key] = value as string | number | boolean
   }
   return out
 }
