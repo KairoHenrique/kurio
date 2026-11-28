@@ -352,7 +352,7 @@ function DetailSkeleton() {
 
 export function NftDetailPage({ nftId }: { nftId: string }) {
   const { data: nft, isPending, isError, error, refetch } = useNft(nftId)
-  usePageTitle(nft?.name)
+  usePageTitle(nft?.name ?? 'NFT')
 
   const notFound = isError && isApiError(error) && error.status === 404
 

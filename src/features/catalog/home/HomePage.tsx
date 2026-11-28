@@ -6,7 +6,7 @@ import { MarketPulse } from './MarketPulse'
 import { MintDiary } from './Sections'
 
 export function HomePage() {
-  usePageTitle()
+  usePageTitle('Início')
   const spotlight = useNfts({ sort: 'price_desc', pageSize: 12 }, { keepPrevious: false })
   const heroNft = useMemo(() => {
     return (spotlight.data?.items ?? []).find((n) => n.status === 'available')
