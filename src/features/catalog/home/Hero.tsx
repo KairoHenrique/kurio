@@ -28,11 +28,6 @@ export function Hero({ featured, loading }: { featured?: Nft; loading: boolean }
               </Link>
             </Button>
           </div>
-          <div className="mt-2 flex items-center gap-2" aria-hidden="true">
-            <span className="size-2 rounded-full bg-accent" />
-            <span className="size-2 rounded-full bg-accent/35" />
-            <span className="size-2 rounded-full bg-accent/35" />
-          </div>
         </div>
 
         <div className="relative mx-auto w-full max-w-lg">
