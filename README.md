@@ -237,36 +237,70 @@ Reset manual: `localStorage.clear()` + reload.
 
 ## Testes E2E (Playwright)
 
-Os testes usam o **mesmo MSW do app** (sem mock paralelo). Fixture `app` limpa storage entre casos.
+Os testes usam o **mesmo MSW do app** (sem mock paralelo). Fixture `app` limpa storage entre casos.  
+Projetos: **desktop 1440×900** e **mobile 390×844** (Chromium). Relatório: `npx playwright show-report`. Traces em falha (`on-first-retry`).
 
-| Arquivo | Cobertura |
-| --- | --- |
-| `catalog.spec.ts` | busca, filtros, ordenação, paginação, histórico |
-| `nft-detail.spec.ts` | deep link, 404, reservado |
-| `auth.spec.ts` | cadastro, login, logout, redirect, teclado |
-| `favorites.spec.ts` | optimistic + rollback |
-| `cart.spec.ts` | qty, cupom, persistência, merge guest→login |
-| `checkout.spec.ts` | compra completa, falha, preço, saldo |
-| `account.spec.ts` | perfil e carteiras |
-| `realtime-scenarios.spec.ts` | socket, out-of-order, `?scenario=` |
+Mapeamento dos **12 fluxos do enunciado**:
+
+| # | Requisito | Onde |
+| --- | --- | --- |
+| 1 | Busca, filtros, ordenação, paginação, histórico | `catalog.spec.ts` |
+| 2 | Deep link + NFT inexistente | `nft-detail.spec.ts` |
+| 3 | Cadastro, login, sessão, logout, redirect | `auth.spec.ts` |
+| 4 | Favoritos + falha/rollback otimista | `favorites.spec.ts` |
+| 5 | Carrinho, qty, cupom, persistência, merge | `cart.spec.ts` |
+| 6 | Compra completa até recibo | `checkout.spec.ts` |
+| 7 | Falha de pagamento / revalidação de preço | `checkout.spec.ts` |
+| 8 | Perfil e carteiras (+ validação) | `account.spec.ts` |
+| 9 | Preço/disponibilidade via Socket no fluxo | `realtime-scenarios.spec.ts` + `checkout.spec.ts` |
+| 10 | Eventos duplicados/antigos | `realtime-scenarios.spec.ts` |
+| 11 | Teclado, foco de modal, formulários | `auth.spec.ts` |
+| 12 | Skeletons lentos + erro/retry | `realtime-scenarios.spec.ts` (`slow`, `serverError`) |
+
+> **Pendência:** regressão visual com baselines versionadas (início, detalhe, carrinho, pagamento) ainda não está na suíte — ver [ARCHITECTURE.md §7](./ARCHITECTURE.md).
 
 ---
 
-## Deploy
+## Deploy (obrigatório)
 
-SPA estática no Vercel: **[https://kurio-coral.vercel.app](https://kurio-coral.vercel.app)**  
-(`vercel.json` faz rewrite de rotas para `index.html` — deep links).
+| | |
+| --- | --- |
+| **Demo pública** | https://kurio-coral.vercel.app |
+| **Repositório** | https://github.com/KairoHenrique/kurio |
 
-O sufixo `coral` é gerado pelo Vercel no domínio `*.vercel.app` do projeto (nome livre no account). O app em si continua se chamando **KURIO**.
-
-- Com `VITE_ENABLE_MSW=true` (padrão), a demo pública roda **sem backend**.
-- Dados ficam no `localStorage` de cada visitante; realtime reflete a própria sessão.
-- Para API real: `VITE_ENABLE_MSW=false` + `VITE_API_URL` / `VITE_SOCKET_URL` no build.
+SPA estática; `vercel.json` reescreve rotas para `index.html` (deep link + refresh).  
+MSW ligado no build (`VITE_ENABLE_MSW=true`). Socket.IO + cenários `?scenario=` / `window.kurioMock` funcionam na demo.
 
 ```bash
 npm run build
 npm run preview   # smoke local do artefato de deploy
 ```
+
+---
+
+## Checklist do enunciado (§12)
+
+O que o README da entrega pede — e onde está:
+
+| Pedido do enunciado | Status |
+| --- | --- |
+| Setup + Node | § Instalação |
+| Variáveis de ambiente | § Variáveis + `.env.example` |
+| Credenciais fictícias | § Credenciais de demonstração |
+| Seleção/reset de cenários | § Cenários do mock + `kurioMock` |
+| Comandos (dev, build, preview, typecheck, lint, e2e, lighthouse) | § Comandos |
+| Como reproduzir falhas | § Checklist rápido de falhas |
+| Contratos REST + eventos Socket | [ARCHITECTURE.md](./ARCHITECTURE.md) §§2–3 |
+| Sessão, carrinho, cache, REST×Socket | [ARCHITECTURE.md](./ARCHITECTURE.md) §§4–6 |
+| Limitações / desvios Figma | [ARCHITECTURE.md](./ARCHITECTURE.md) §§7–8 |
+| Deploy + URL pública | § Deploy (acima) |
+| Stack obrigatória efetiva | § Stack (Router, Query, Axios, Socket, Tailwind/shadcn, MSW, Playwright, Lighthouse) |
+
+**Lacunas conhecidas vs enunciado (não esconder):**
+
+1. UI de **avatar** e **troca de senha** no perfil ainda não entregues.
+2. **Regressão visual** Playwright com baselines versionadas ainda não entregue.
+3. Viewports E2E cobrem 390 e 1440; **768** é exercitado manualmente / layout responsivo, sem projeto Playwright dedicado.
 
 ---
 

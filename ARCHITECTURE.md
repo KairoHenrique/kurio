@@ -111,18 +111,18 @@ REST e socket descrevem o mesmo recurso e podem chegar em qualquer ordem. A regr
 5. No checkout, a verdade final é do servidor: se o preço mudou entre cotação e pedido, `POST /orders` responde 409 `PRICE_CHANGED`; o app gera uma nova cotação e exige uma nova confirmação.
 6. Depois de uma reconexão, o cliente invalida o catálogo em vez de confiar que não perdeu eventos.
 
-## 7. Desvios em relação ao Figma
+## 7. Desvios em relação ao Figma / enunciado
 
-Os pontos abaixo foram levantados a partir do que o código implementa; eles precisam ser revisados contra o arquivo do Figma.
-
-- **Navegação "Mercado", "Criadores" e "Aprenda"** são placeholders que mostram um toast "Em breve".
+- **Início × Mercado:** o enunciado concentra catálogo no Início; aqui o Início é um panorama (hero + pulse) e o catálogo completo com busca/filtros/ordenação/paginação vive em `/mercado` (mesmos search params).
+- **Criadores / Aprenda:** páginas editoriais leves (fora do escopo estrito do enunciado, mas com comportamento coerente — não fingem sucesso de API).
 - **Galeria do detalhe:** a API expõe uma única imagem por NFT; as miniaturas são recortes (zoom) da mesma arte.
-- **Avaliações:** a API não tem reviews. A nota é derivada de `likes` e a aba "Avaliações" mostra um estado vazio.
-- **"Em alta":** não existe ordenação por curtidas na API; o front busca a página mais larga (48) e ordena localmente. Nessa aba a ordenação manual fica desabilitada.
-- **Compartilhar** ("Copiar link"/"Redes sociais") mostra um toast "em breve".
-- **Hero e card em destaque** usam os NFTs de maior preço do catálogo, não conteúdo editorial.
-- **Faixa de preço:** o teto do slider é calculado a partir do NFT mais caro do catálogo.
-- **Filtros no mobile** ficam atrás de um botão "Filtros" e a navegação principal vira uma barra inferior.
+- **Avaliações:** a API não tem reviews. A nota é derivada de `likes` e a aba "Avaliações" mostra estado vazio.
+- **"Em alta":** não existe sort por likes na API; o front busca página larga (48) e ordena localmente.
+- **Avatar e alteração de senha** no perfil ainda não estão na UI (o schema de perfil já tem `avatarUrl`; senha só no cadastro/login).
+- **Regressão visual Playwright** (baselines versionadas de início/detalhe/carrinho/pagamento) ainda não está na suíte — os E2E cobrem comportamento, não pixel-diff.
+- **Compartilhar** ("Copiar link"/"Redes sociais") mostra toast "em breve".
+- **Hero** destaca NFT de maior preço (não conteúdo editorial separado).
+- **Filtros no mobile** atrás de botão "Filtros"; barra inferior para navegação principal.
 - **Quantidade:** limite fixo de 5 por item.
 
 ## 8. Limitações conhecidas
